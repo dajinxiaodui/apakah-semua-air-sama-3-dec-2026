@@ -22,8 +22,12 @@ def main() -> None:
     assert LINE.strip(), "entry must contain non-whitespace text (gate)"
     assert "\n" not in LINE, "entry must be a single line"
     os.makedirs(OUTPUT_DIR, exist_ok=True)
-    with open(os.path.join(OUTPUT_DIR, "entry.txt"), "w", encoding="utf-8") as f:
+    path = os.path.join(OUTPUT_DIR, "entry.txt")
+    with open(path, "w", encoding="utf-8") as f:
         f.write(LINE)
+    # Read back and verify the file holds exactly the line, nothing else.
+    with open(path, "r", encoding="utf-8") as f:
+        assert f.read() == LINE, "entry.txt does not match the line exactly"
 
 
 if __name__ == "__main__":
